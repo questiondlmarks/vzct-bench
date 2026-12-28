@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vzct-bench"
+version = "0.1.0"
+description = "Interactive Variable-Zoom Cone-Beam CT simulator and OSWorld-Science v2 benchmark tasks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "SimpleITK>=2.3",
+    "pynrrd>=1.0",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.12"]
+recon = ["itk-rtk>=2.6"]
+dev = ["pytest>=8.0"]
+
+[project.entry-points."osworld_science.evaluators"]
+vzct = "deploy.osworld.runner.evaluators.ct_tomo"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vzctsim"]
